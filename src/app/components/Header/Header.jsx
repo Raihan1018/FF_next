@@ -1,126 +1,126 @@
-"use client"; 
+"use client";
 
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
-import { usePathname } from "next/navigation"; 
+import { usePathname } from "next/navigation";
 import Logo from "@/../public/logo.jpeg";
-import { RiShoppingCartFill } from "react-icons/ri";
-import { FaLinkedin, FaSearch } from "react-icons/fa";
+import { RiShoppingCartFill, RiMenuLine, RiCloseLine } from "react-icons/ri";
+import { FaSearch } from "react-icons/fa";
 
 const Header = () => {
   const pathname = usePathname();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Helper to determine active class
   const getLinkClass = (path) => {
-    const baseClass = "uppercase transition-all duration-300";
-    const activeClass = "text-green-600  border-b-2 border-green-600";
-    const inactiveClass = "text-gray-700 hover:text-green-500";
+    const baseClass =
+      "uppercase text-xs  tracking-wider transition-all duration-300 py-2";
+    const activeClass = "text-green-600 border-b-2 border-green-600";
+    const inactiveClass =
+      "text-gray-700 hover:text-green-500 border-b-2 border-transparent";
 
     return `${baseClass} ${pathname === path ? activeClass : inactiveClass}`;
   };
 
-  const navLinks = (
-    <>
-      <li>
-        <Link href="/our-group" className={getLinkClass("/our-group")}>
-          Our Group
-        </Link>
-      </li>
-      <li>
-        <Link href="/shop" className={getLinkClass("/shop")}>
-          Shop
-        </Link>
-      </li>
-      <li>
-        <Link href="/our-promise" className={getLinkClass("/our-promise")}>
-          Our Promise
-        </Link>
-      </li>
-      <li>
-        <Link
-          href="/global-location"
-          className={getLinkClass("/global-location")}
-        >
-          Global Location
-        </Link>
-      </li>
-      <li>
-        <Link href="/newsfeed" className={getLinkClass("/newsfeed")}>
-          Newsfeed
-        </Link>
-      </li>
-      <li>
-        <Link href="/contact" className={getLinkClass("/contact")}>
-          Contact
-        </Link>
-      </li>
-    </>
-  );
+  const navLinks = [
+    { name: "Our Group", href: "/our-group" },
+    { name: "Shop", href: "/shop" },
+    { name: "Our Promise", href: "/our-promise" },
+    { name: "Global Location", href: "/global-location" },
+    { name: "Newsfeed", href: "/newsfeed" },
+    { name: "Contact", href: "/contact" },
+  ];
 
   return (
-    <div className="navbar bg-white shadow-sm px-4 lg:px-8 sticky top-0 z-100">
-      {/* --- Mobile View --- */}
-      <div className="navbar-start">
-        <div className="dropdown">
-          <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M4 6h16M4 12h8m-8 6h16"
-              />
-            </svg>
-          </div>
-          <ul
-            tabIndex={0}
-            className="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow"
+    <nav className="bg-white shadow-sm px-4 lg:px-12 sticky top-0 z-[100] w-full">
+      <div className="max-w-7xl mx-auto flex items-center justify-between h-20">
+        {/* --- Left: Logo & Mobile Toggle --- */}
+        <div className="flex items-center gap-4">
+          <button
+            className="lg:hidden text-2xl text-gray-700 p-1"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
-            {navLinks}
-          </ul>
-        </div>
-        <Link href="/" className="flex items-center gap-2">
-          <Image
-            src={Logo}
-            alt="Logo"
-            width={40}
-            height={40}
-            className="rounded"
-          />
-        </Link>
-      </div>
+            {isMobileMenuOpen ? <RiCloseLine /> : <RiMenuLine />}
+          </button>
 
-      {/* --- Desktop View --- */}
-      <div className="navbar-center hidden lg:flex">
-        <ul className="menu menu-horizontal px-1 gap-2">{navLinks}</ul>
-      </div>
-
-      {/* --- Icons Section --- */}
-      <div className="navbar-end gap-4">
-        <div className="relative group hidden md:flex items-center">
-          <input
-            type="text"
-            placeholder="Search..."
-            className="input input-sm input-bordered rounded-full pl-10 w-40 lg:w-60 focus:w-72 transition-all duration-300"
-          />
-          <FaSearch className="absolute left-3.5 text-gray-400 group-focus-within:text-green-500" />
+          <Link href="/" className="flex items-center">
+            <Image
+              src={Logo}
+              alt="Logo"
+              width={45}
+              height={45}
+              className="rounded object-cover"
+            />
+          </Link>
         </div>
 
-        <div className="indicator cursor-pointer">
-          <span className="indicator-item badge badge-success badge-xs text-white">
-            0
-          </span>
-          <RiShoppingCartFill className="text-2xl text-gray-600 hover:text-green-600 transition-colors" />
+        {/* --- Center: Desktop Nav --- */}
+        <div className="hidden lg:flex items-center gap-8">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={getLinkClass(link.href)}
+            >
+              {link.name}
+            </Link>
+          ))}
+        </div>
+
+        {/* --- Right: Search & Cart --- */}
+        <div className="flex items-center gap-6">
+          <div className="relative group hidden md:flex items-center">
+            <input
+              type="text"
+              placeholder="Search..."
+              className="bg-gray-50 border border-gray-200 text-sm rounded-full py-2 pl-10 pr-4 w-40 lg:w-60  focus:ring-2 focus:ring-green-500 focus:bg-white outline-none transition-all duration-300"
+            />
+            <FaSearch className="absolute left-3.5 text-gray-400 group-focus-within:text-green-500 transition-colors" />
+          </div>
+
+          <div className="relative cursor-pointer group">
+            <RiShoppingCartFill className="text-2xl text-gray-600 group-hover:text-green-600 transition-colors" />
+            <span className="absolute -top-2 -right-2 bg-green-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full flex items-center justify-center min-w-[18px]">
+              0
+            </span>
+          </div>
         </div>
       </div>
-    </div>
+
+      {/* --- Mobile Dropdown Menu --- */}
+      <div
+        className={`
+        lg:hidden absolute top-20 left-0 w-full bg-white border-t border-gray-100 shadow-xl transition-all duration-300 overflow-hidden
+        ${isMobileMenuOpen ? "max-h-screen py-6" : "max-h-0"}
+      `}
+      >
+        <ul className="flex flex-col px-6 gap-4">
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                className={`block ${getLinkClass(link.href)}`}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                {link.name}
+              </Link>
+            </li>
+          ))}
+          {/* Mobile Search inside menu */}
+          <li className="md:hidden pt-4 border-t border-gray-50">
+            <div className="relative flex items-center">
+              <input
+                type="text"
+                placeholder="Search..."
+                className="bg-gray-50 border border-gray-200 text-sm rounded-lg py-3 pl-10 w-full outline-none"
+              />
+              <FaSearch className="absolute left-3.5 text-gray-400" />
+            </div>
+          </li>
+        </ul>
+      </div>
+    </nav>
   );
 };
 
