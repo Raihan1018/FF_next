@@ -2,7 +2,10 @@ import React from 'react'
 
 const NewsFeedPage = () => {
   return (
-    <div>NewsFeedPage</div>
+    <div>
+      <title>News Feed</title>
+      <h1>NewsFeedPage</h1>
+    </div>
   )
 }
 

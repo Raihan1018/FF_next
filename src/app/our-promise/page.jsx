@@ -2,7 +2,10 @@ import React from 'react'
 
 const OurPromise = () => {
   return (
-    <div>OurPromise</div>
+    <div>
+      <title>Our Promise</title>
+      <h1>OurPromise</h1>
+    </div>
   )
 }
 

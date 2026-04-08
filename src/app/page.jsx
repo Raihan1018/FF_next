@@ -8,6 +8,7 @@ import Company from './(home)/components/Company/Company'
 const page = () => {
   return (
     <div>
+      <title>Home</title>
       <Hero/>
       <Ethical/>
       <TheBest/>

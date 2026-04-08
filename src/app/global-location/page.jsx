@@ -2,7 +2,10 @@ import React from 'react'
 
 const GlobalLocation = () => {
   return (
-    <div>GlobalLocation</div>
+    <div>
+      <title>Global Location</title>
+      <h1>GlobalLocation</h1>
+    </div>
   )
 }
 
