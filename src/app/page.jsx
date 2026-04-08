@@ -1,9 +1,10 @@
 import React from 'react'
-import Hero from './(home)/components/Hero/Hero'
-import Ethical from './(home)/components/Ethical/Ethical'
-import TheBest from './(home)/components/TheBest/TheBest'
-import Certificate from './(home)/components/Certificate/Certificate'
-import Company from './(home)/components/Company/Company'
+
+import Hero from './(pages)/(home)/components/Hero/Hero'
+import Ethical from './(pages)/(home)/components/Ethical/Ethical'
+import TheBest from './(pages)/(home)/components/TheBest/TheBest'
+import Certificate from './(pages)/(home)/components/Certificate/Certificate'
+import Company from './(pages)/(home)/components/Company/Company'
 
 const page = () => {
   return (
